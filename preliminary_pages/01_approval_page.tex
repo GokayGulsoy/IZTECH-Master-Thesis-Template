@@ -1,0 +1,114 @@
+~\pagebreak
+
+\thispagestyle{empty}
+
+% The date and signatures follow the last committee member, moving up one 3.0 cm slot
+% per empty member slot; with three-line members only three fit on the page.
+% The strut fixes each first baseline 0.4 cm below its block top, accents or not.
+\newlength{\ApprovalShift}
+\setlength{\ApprovalShift}{6.0cm}
+\ifthenelse{\equal{\ForthCommitteeMember}{yes}}{\setlength{\ApprovalShift}{3.0cm}}{}
+\ifthenelse{\equal{\FifthCommitteeMember}{yes}}{\setlength{\ApprovalShift}{0cm}}{}
+\newcommand{\ApprovalStrut}{\rule{0pt}{0.4cm}}
+
+\begin{textblock*}{\textwidth}(3.5cm,2.5cm)
+	\noindent We approve the thesis of
+	\textbf{\AuthorName{ }\MakeUppercase\AuthorSurname}
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,4.1cm)
+	\noindent\textbf{Examining Committee Members:}
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,5.5cm)
+	\noindent\ApprovalStrut\textbf{\CommitteeMemberOneTitle\ \CommitteeMemberOneName{}
+	\MakeUppercase\CommitteeMemberOneSurname}\\
+	Department of \CommitteeMemberOneDepartment\\
+	\CommitteeMemberOneUniversity
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,8.5cm)
+	\noindent\ApprovalStrut\textbf{\CommitteeMemberTwoTitle\ \CommitteeMemberTwoName{}
+	\MakeUppercase\CommitteeMemberTwoSurname}\\
+	Department of \CommitteeMemberTwoDepartment\\
+	\CommitteeMemberTwoUniversity
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,11.5cm)
+	\noindent\ApprovalStrut\textbf{\CommitteeMemberThreeTitle\ \CommitteeMemberThreeName{}
+	\MakeUppercase\CommitteeMemberThreeSurname}\\
+	Department of \CommitteeMemberThreeDepartment\\
+	\CommitteeMemberThreeUniversity
+\end{textblock*}
+
+\ifthenelse{\equal{\ForthCommitteeMember}{yes}}{
+	\begin{textblock*}{\textwidth}(3.5cm,14.5cm)
+		\noindent\ApprovalStrut\textbf{\CommitteeMemberFourTitle\ \CommitteeMemberFourName{}
+		\MakeUppercase\CommitteeMemberFourSurname}\\
+		Department of \CommitteeMemberFourDepartment\\
+		\CommitteeMemberFourUniversity
+	\end{textblock*}
+	\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}]
+		\draw[thick] (13.5cm, -16.43cm) -- (17.5cm, -16.43cm);
+	\end{tikzpicture}
+}{}
+
+\ifthenelse{\equal{\FifthCommitteeMember}{yes}}{
+	\begin{textblock*}{\textwidth}(3.5cm,17.5cm)
+		\noindent\ApprovalStrut\textbf{\CommitteeMemberFiveTitle\ \CommitteeMemberFiveName{}
+		\MakeUppercase\CommitteeMemberFiveSurname}\\
+		Department of \CommitteeMemberFiveDepartment\\
+		\CommitteeMemberFiveUniversity
+	\end{textblock*}
+	\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}]
+		\draw[thick] (13.5cm, -19.43cm) -- (17.5cm, -19.43cm);
+	\end{tikzpicture}
+}{}
+
+\begin{textblock*}{\textwidth}(3.5cm,\dimexpr24.13cm-\ApprovalShift\relax)
+	\noindent\ApprovalStrut\textbf{\SupervisorTitle\ \SupervisorName{}
+	\MakeUppercase\SupervisorSurname}\\
+	Supervisor, Department of \SupervisorDepartment\\
+	\SupervisorUniversity
+\end{textblock*}
+
+\ifthenelse{\equal{\CoSupervisor}{yes}}{
+	\begin{textblock*}{\textwidth}(12.8cm,\dimexpr24.13cm-\ApprovalShift\relax)
+		\noindent\ApprovalStrut\textbf{\CoSupervisorTitle\ \CoSupervisorName{}
+		\MakeUppercase\CoSupervisorSurname}\\
+		Co-Supervisor, \CoSupervisorDepartment\\
+		\CoSupervisorUniversity
+	\end{textblock*}
+	\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}]
+		\draw[thick] (12.7cm, -23.73cm+\ApprovalShift) -- (16.9cm, -23.73cm+\ApprovalShift);
+	\end{tikzpicture}
+}{}
+
+\begin{textblock*}{\textwidth}(3.5cm,\dimexpr29.23cm-\ApprovalShift\relax)
+	\noindent\ApprovalStrut\textbf{\HeadOfTheDepartmentTitle\ \HeadOfTheDepartmentName{}
+	\MakeUppercase\HeadOfTheDepartmentSurname}\\
+	Head of the Department of \HeadOfTheDepartmentDepartment\\
+	İzmir Institute of Technology
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(12.8cm,\dimexpr29.23cm-\ApprovalShift\relax)
+	\noindent\ApprovalStrut\textbf{\HeadOfTheGraduateSchoolTitle\ \HeadOfTheGraduateSchoolName{}
+	\MakeUppercase\HeadOfTheGraduateSchoolSurname}\\
+	Dean of the Graduate School\\
+	İzmir Institute of Technology
+\end{textblock*}
+
+\begin{textblock*}{4cm}(13.5cm,\dimexpr20.42cm-\ApprovalShift\relax)
+	\centering\ApprovalStrut\ApprovalPageDate
+\end{textblock*}
+
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.north west)}]
+	\draw[thick] (13.5cm, -7.43cm) -- (17.5cm, -7.43cm);
+	\draw[thick] (13.5cm, -10.43cm) -- (17.5cm, -10.43cm);
+	\draw[thick] (13.5cm, -13.43cm) -- (17.5cm, -13.43cm);
+	\draw[thick] (3.5cm, -23.73cm+\ApprovalShift) -- (7.9cm, -23.73cm+\ApprovalShift);
+	\draw[thick] (3.5cm, -28.83cm+\ApprovalShift) -- (7.9cm, -28.83cm+\ApprovalShift);
+	\draw[thick] (12.7cm, -28.83cm+\ApprovalShift) -- (16.9cm, -28.83cm+\ApprovalShift);
+\end{tikzpicture}
+
+~\pagebreak

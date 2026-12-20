@@ -1,0 +1,171 @@
+\newcommand{\AuthorName}{Gökay}
+
+% You should type your surname in capital letters to handle problems like the
+% Turkish I problem.
+\newcommand{\AuthorSurname}{GÜLSOY}
+
+\newcommand{\ThesisTitle}{
+	Secure Inference in Large Language Models Using Homomorphic Encryption
+}
+
+% Type the Turkish title in capital letters, for the same reason as the surname.
+\newcommand{\TurkishThesisTitle}{
+	HOMOMORFİK ŞİFRELEME KULLANARAK BÜYÜK DİL MODELLERİNDE GÜVENLİ ÇIKARIM
+}
+
+% Look at this link[1], and give the department name properly. Be attentive to
+% the lower and upper cases.
+\newcommand{\DepartmentName}{Computer Engineering}
+
+% Give the month's name in English letters when the defense succeeded. Use the
+% Gregorian calendar. Do not abbreviate. Make the first letter upper case, but
+% make the rest of the letters lower case.
+\newcommand{\DefenceMonth}{[Month]}
+
+% Give the year with the four digits when the defense was successful. Use the
+% Gregorian calendar.
+\newcommand{\DefenceYear}{2026}
+
+% Provide the date for the signature on the approval page,
+% for example: 1 July 2026.
+\newcommand{\ApprovalPageDate}{[Day] [Month] 2026}
+
+% Master's Thesis -> master
+% Ph.D. Thesis    -> phd
+\newcommand{\ThesisType}{master}
+
+% Only the Chicago or ACS (American Chemical Society) styles are accepted for
+% the bibliography style.
+%
+% The Chicago Style -> chicago
+% The ACS Style     -> acs
+\newcommand{\BibliographyPreferences}{acs}
+
+% Preferences:
+%
+% I want this        -> yes
+% I do not want this -> no
+\newcommand{\Acknowledgments}{yes}
+\newcommand{\Dedication}{no}
+\newcommand{\Preface}{no}
+\newcommand{\ForthCommitteeMember}{no}
+\newcommand{\FifthCommitteeMember}{no}
+\newcommand{\CoSupervisor}{no}
+
+% The copy for the compact disc: "yes" removes every blank page and numbers the
+% pages one-sided (iii, iv, ... and 1, 2, 3, ... without gaps). Keep "no" for the
+% bound copy, which is printed double-sided with the guide's blank pages.
+\newcommand{\CDVersion}{no}
+
+% Number of appendices
+\newcommand{\NumberOfAppendices}{2}
+
+% An abstract must be written here and remove the blind text. The abstract must
+% not exceed 250 words.
+\newcommand{\AbstractText}{
+	The widespread adoption of Large Language Models (LLMs) via Machine Learning as a Service (MLaaS) platforms has raised significant data privacy concerns. Users are increasingly hesitant to share sensitive information with cloud-based models. This thesis explores the integration of Fully Homomorphic Encryption (FHE) with LLMs to enable privacy-preserving natural language processing. By allowing computations to be performed directly on encrypted data, FHE ensures that neither the user's prompt nor the model's generated response is ever exposed in plaintext to the server.
+
+	This study investigates the architectural adaptations required to execute Transformer-based models within an encrypted domain. Specifically, it addresses the challenges of replacing non-linear activation functions (such as Softmax and GELU) with polynomial approximations suitable for FHE schemes like CKKS. The research evaluates the trade-offs between computational overhead, memory consumption, and inference accuracy, proposing an optimized framework for secure LLM deployment.
+}
+
+% Abstract keywords must be separated by commas and limited to a maximum of five.
+\newcommand{\AbstractKeywords}{
+	Homomorphic Encryption, Large Language Models, Privacy-Preserving Machine Learning, Secure Inference, Polynomial Approximation
+}
+
+% A Turkish abstract must be written here and remove the blind text. The
+% abstract must not exceed 250 words.
+% The Turkish hyphenation patterns are switched on for the Turkish abstract and
+% back off at the end of its keywords.
+\newcommand{\OzetText}{
+	\language=\csname l@turkish\endcsname
+	Büyük Dil Modellerinin (BDM) "Servis Olarak Makine Öğrenmesi" (MLaaS) platformları aracılığıyla yaygın olarak benimsenmesi, veri gizliliği konusunda önemli endişeleri beraberinde getirmiştir. Kullanıcılar, hassas bilgilerini bulut tabanlı modellerle paylaşma konusunda giderek daha fazla tereddüt yaşamaktadır. Bu tez, gizliliği koruyan doğal dil işlemeyi mümkün kılmak için Tam Homomorfik Şifreleme (FHE) ile BDM'lerin entegrasyonunu araştırmaktadır. FHE, hesaplamaların doğrudan şifrelenmiş veri üzerinde yapılmasına olanak tanıyarak, ne kullanıcının girdisinin ne de modelin ürettiği çıktının sunucuya açık metin olarak ifşa edilmemesini sağlar.
+
+	Bu çalışma, Transformer tabanlı modellerin şifrelenmiş bir alanda çalıştırılması için gereken mimari adaptasyonları incelemektedir. Özellikle, Softmax ve GELU gibi doğrusal olmayan aktivasyon fonksiyonlarının, CKKS gibi FHE şemalarına uygun polinom yaklaşımlarıyla değiştirilmesi zorluklarını ele almaktadır. Araştırma; hesaplama yükü, bellek tüketimi ve çıkarım doğruluğu arasındaki ödünleşimleri değerlendirerek, güvenli BDM dağıtımı için optimize edilmiş bir çerçeve sunmaktadır.
+}
+
+% Turkish abstract keywords must be separated by commas and limited to a maximum of five.
+\newcommand{\OzetKeywords}{
+	Homomorfik Şifreleme, Büyük Dil Modelleri, Gizliliği Koruyan Makine Öğrenmesi, Güvenli Çıkarım, Polinom Yaklaşımı
+	\language=\csname l@english\endcsname
+}
+
+% An acknowledgment should be written here and remove the blind text. If the
+% acknowledgment part does not want to be shown, this part can left empty.
+\newcommand{\AcknowledgmentsText}{
+	I would like to express my deepest gratitude to my supervisor for their invaluable guidance, technical expertise, and continuous support throughout the course of this research. I also extend my thanks to the examining committee for their constructive feedback.
+}
+
+% If the dedication part does not want to shown, this part can left empty.
+\newcommand{\DedicationText}{
+	To my mother
+}
+
+% If the preface part does not want to shown, this part can left empty.
+\newcommand{\PrefaceText}{
+	This thesis is ...
+}
+
+% People Information
+%
+% Give each title with "\ " after every abbreviation period, for example
+% Assoc.\ Prof.\ Dr., and every surname in capital letters.
+\newcommand{\CommitteeMemberOneTitle}{TITLE}
+\newcommand{\CommitteeMemberOneName}{Name}
+\newcommand{\CommitteeMemberOneSurname}{LASTNAME}
+\newcommand{\CommitteeMemberOneUniversity}{İzmir Institute of Technology}
+\newcommand{\CommitteeMemberOneDepartment}{Computer Engineering}
+%
+\newcommand{\CommitteeMemberTwoTitle}{TITLE}
+\newcommand{\CommitteeMemberTwoName}{Name}
+\newcommand{\CommitteeMemberTwoSurname}{LASTNAME}
+\newcommand{\CommitteeMemberTwoUniversity}{İzmir Institute of Technology}
+\newcommand{\CommitteeMemberTwoDepartment}{Computer Engineering}
+%
+\newcommand{\CommitteeMemberThreeTitle}{TITLE}
+\newcommand{\CommitteeMemberThreeName}{Name}
+\newcommand{\CommitteeMemberThreeSurname}{LASTNAME}
+\newcommand{\CommitteeMemberThreeUniversity}{Ege University}
+\newcommand{\CommitteeMemberThreeDepartment}{Computer Engineering}
+%
+% Fill this block if the fourth committee member exists.
+\newcommand{\CommitteeMemberFourTitle}{TITLE}
+\newcommand{\CommitteeMemberFourName}{Name}
+\newcommand{\CommitteeMemberFourSurname}{LASTNAME}
+\newcommand{\CommitteeMemberFourUniversity}{İzmir Institute of Technology}
+\newcommand{\CommitteeMemberFourDepartment}{Computer Engineering}
+%
+% Fill this block if the fifth committee member exists.
+\newcommand{\CommitteeMemberFiveTitle}{TITLE}
+\newcommand{\CommitteeMemberFiveName}{Name}
+\newcommand{\CommitteeMemberFiveSurname}{LASTNAME}
+\newcommand{\CommitteeMemberFiveUniversity}{İzmir Institute of Technology}
+\newcommand{\CommitteeMemberFiveDepartment}{Computer Engineering}
+%
+\newcommand{\SupervisorTitle}{Prof.\ Dr.}
+\newcommand{\SupervisorName}{Supervisor}
+\newcommand{\SupervisorSurname}{NAME}
+\newcommand{\SupervisorUniversity}{İzmir Institute of Technology}
+\newcommand{\SupervisorDepartment}{Computer Engineering}
+%
+% Fill this block if the co-supervisor exists.
+\newcommand{\CoSupervisorTitle}{Prof.\ Dr.}
+\newcommand{\CoSupervisorName}{Co-Supervisor}
+\newcommand{\CoSupervisorSurname}{NAME}
+\newcommand{\CoSupervisorUniversity}{İzmir Institute of Technology}
+\newcommand{\CoSupervisorDepartment}{Computer Engineering}
+%
+\newcommand{\HeadOfTheDepartmentTitle}{Prof.\ Dr.}
+\newcommand{\HeadOfTheDepartmentName}{Head}
+\newcommand{\HeadOfTheDepartmentSurname}{NAME}
+\newcommand{\HeadOfTheDepartmentDepartment}{Computer Engineering}
+%
+\newcommand{\HeadOfTheGraduateSchoolTitle}{Prof.\ Dr.}
+\newcommand{\HeadOfTheGraduateSchoolName}{Dean}
+\newcommand{\HeadOfTheGraduateSchoolSurname}{NAME}
+
+
+% FOOTNOTES
+% ---------
+% [1] -> https://en.iyte.edu.tr/academic/graduate-programs/
+% (Last accessed: June 17, 2024.)

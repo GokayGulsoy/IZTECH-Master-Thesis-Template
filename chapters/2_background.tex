@@ -3,7 +3,7 @@
 This chapter provides the foundational concepts of Large Language Models (LLMs) and Homomorphic Encryption (HE), and reviews the recent literature on privacy-preserving machine learning frameworks.
 
 \section{Privacy Challenges in Large Language Models}
-The deployment of Large Language Models via cloud-based APIs has revolutionized natural language processing. However, this centralized Machine Learning as a Service (MLaaS) paradigm requires clients to transmit their prompts in plaintext to the server. When dealing with sensitive domains such as healthcare or corporate finance, this presents a severe vulnerability. The critical need for privacy in these platforms has been widely recognized in recent literature:
+The deployment of Large Language Models via cloud-based APIs has revolutionized natural language processing.\cite{Zhu_2025} However, this centralized Machine Learning as a Service (MLaaS) paradigm requires clients to transmit their prompts in plaintext to the server. When dealing with sensitive domains such as healthcare or corporate finance, this presents a severe vulnerability. The critical need for privacy in these platforms has been widely recognized in recent literature:
 
 \begin{quote}
     The exposure of proprietary or personally identifiable information to third-party model providers constitutes one of the most significant barriers to the enterprise adoption of cloud-based LLMs. Guaranteeing the confidentiality of both the client's input query and the model's generated response without relying on trusted hardware enclaves is a paramount challenge for the next generation of secure artificial intelligence.
@@ -14,7 +14,7 @@ To address these vulnerabilities, researchers are increasingly turning to advanc
 \section{Homomorphic Encryption and the CKKS Scheme}
 Fully Homomorphic Encryption (FHE) enables arbitrary mathematical operations to be evaluated on ciphertexts. For deep learning inference, the Cheon-Kim-Kim-Song (CKKS) scheme is particularly advantageous because it supports approximate arithmetic over vectors of real and complex numbers. 
 
-However, adapting modern Transformer architectures to the encrypted domain is highly non-trivial. The standard self-attention mechanism relies heavily on the Softmax function to compute attention scores:
+However, adapting modern Transformer architectures to the encrypted domain is highly non-trivial. The standard self-attention mechanism relies heavily on the Softmax function to compute attention scores:\cite{vaswani2023attentionneed}
 
 \begin{equation}
     \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V

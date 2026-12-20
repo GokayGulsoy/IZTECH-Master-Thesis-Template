@@ -1,0 +1,53 @@
+\pagenumbering{roman}
+\thispagestyle{empty}
+% Single-spaced, at the positions of the guide's sample inside cover (Figure 3.2).
+\begingroup\setstretch{1}
+	
+\begin{textblock*}{\textwidth}(3.5cm,5.09cm)
+	\centering
+	\fontsize{18}{20.7}\selectfont\bfseries
+	\MakeUppercase{\ThesisTitle}\par
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,11.39cm)
+	\centering
+	{\fontsize{14}{16.2}\selectfont\bfseries
+		A Thesis Submitted to\\
+		The Graduate School of\\
+		İzmir Institute of Technology\\
+		in Partial Fulfillment of the Requirements for the Degree of\par
+	}
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,15.12cm)
+	\centering
+	\fontsize{14}{16.2}\selectfont\bfseries
+	\ifthenelse{\equal{\ThesisType}{master}}{
+		MASTER OF SCIENCE\\	
+	}{
+		DOCTOR OF PHILOSOPHY\\
+	}
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,17.15cm)
+	\centering
+	\fontsize{14}{16.2}\selectfont\bfseries
+	in \DepartmentName
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,20.15cm)
+	\centering
+	\fontsize{14}{16.2}\selectfont\bfseries
+		by\\
+		\AuthorName{ }\MakeUppercase\AuthorSurname
+\end{textblock*}
+
+\begin{textblock*}{\textwidth}(3.5cm,24.70cm)
+	\centering
+	\fontsize{14}{16.2}\selectfont\bfseries
+	\DefenceMonth{, }\DefenceYear\\
+	İZMİR
+\end{textblock*}
+\endgroup
+
+~\pagebreak

@@ -1,0 +1,258 @@
+% The format rules of the 2026 IZTECH Thesis Writing Guide (Senate, 17.11.2026)
+% and its checklist on top of the template's preambles, and the packages the
+% chapters use. The guide and checklist items are named next to each setting.
+
+% The same Times glyphs, encoded so that Turkish letters stay single characters
+% in the PDF text (searchable, and hyphenated in Turkish words).
+\usepackage[T1]{fontenc}
+
+% Tables, figures and diagrams used in the chapters
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usetikzlibrary{shapes.geometric, shapes.misc, arrows.meta, positioning, calc, fit, backgrounds, decorations.pathreplacing, chains, matrix}
+\pgfplotsset{compat=1.18}
+
+% Algorithm pseudocode
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\counterwithin{algorithm}{chapter}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+% Definitions and propositions; newtxmath already defines \openbox
+\let\openbox\relax
+\usepackage{amsthm}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+
+% Guide 3.2.1: headings are numbered to three levels at most; run-in
+% \paragraph headings stay unnumbered and out of the table of contents.
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Guide 2.8: a new section needs at least two lines of text below it on its page.
+\usepackage{needspace}
+
+% Bibliography (guide 3.3.1): ACS or Chicago, chosen in preferences.tex. Both list
+% every author.
+\usepackage{csquotes}
+% A DOI or an arXiv number already identifies a work, so its URL is not repeated;
+% the ISSN is not part of either style's reference.
+\AtEveryBibitem{\iffieldundef{doi}{\iffieldundef{eprint}{}{\clearfield{url}}}{\clearfield{url}}\clearfield{eprintclass}\clearfield{issn}}
+\ifthenelse{\equal{\BibliographyPreferences}{acs}}{%
+% The template's ACS style, set to print every author, the titles of articles,
+% chapters and conference papers, and the DOI or arXiv number.
+\ExecuteBibliographyOptions{articletitle=true, chaptertitle=true, doi=true, eprint=true, url=true, urldate=iso, seconds=true, maxnames=999, minnames=999, maxbibnames=999, minbibnames=999}
+% chem-acs drops conference-paper titles; print them as for book chapters, with
+% the semicolons of the institute's ACS examples ("In Book; Eds.; Year; pp").
+\DeclareBibliographyAlias{inproceedings}{incollection}
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{byauthor}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \setunit{\addperiod\space}%
+  \usebibmacro{in:}%
+  \usebibmacro{maintitle+booktitle}%
+  \setunit{\addsemicolon\space}\newblock
+  \usebibmacro{editor+others}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit
+  \printfield{volumes}%
+  \setunit{\addsemicolon\space}%
+  \usebibmacro{series+number}%
+  \newunit\newblock
+  \printfield{note}%
+  \setunit{\addsemicolon\space}%
+  \usebibmacro{publisher+location+date}%
+  \setunit{\addsemicolon\space}%
+  \printfield{volume}%
+  \iffieldundef{volume}{\setunit{\addsemicolon\space}}{\setunit{\addcomma\space}}%
+  \iffieldundef{chapter}{}{\printfield{chapter}\setunit{\bibpagespunct}}%
+  \printfield{pages}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \usebibmacro{finentry}}
+% A period after the authors also when the author is an organisation.
+\renewcommand*{\labelnamepunct}{\addperiod\space}
+% As in ACS, a conference-paper title is upright; only the proceedings title is
+% in italics.
+\DeclareFieldFormat[inproceedings]{title}{#1}
+}{%
+\ExecuteBibliographyOptions{maxbibnames=999, minbibnames=999}}
+
+% Thesis writing guide rules the template leaves at LaTeX's defaults: text in
+% tables, figures and appendices is at least 9 points (Section 2.3), no single
+% line of a paragraph is left at a page edge (Section 2.8), and a line that
+% cannot be broken well is set loosely rather than run into the margin. Text
+% columns of the tables are left-aligned, so narrow cells are not stretched.
+\makeatletter
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@ixpt{11}}
+\renewcommand{\tiny}{\@setfontsize\tiny\@ixpt{11}}
+\AtBeginDocument{\g@addto@macro\@arrayparboxrestore{\raggedright\arraybackslash}}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{3em}
+
+% Thesis writing guide 3.1: the preliminary pages are one-sided with blank,
+% unnumbered backs; from page 1 the thesis is two-sided, and chapters, the
+% references, the appendices and the CV start on a right-hand page.
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\newpage\fi\fi}
+\def\origchapter{\cleardoublepage\thispagestyle{fancy}\global\@topnum\z@
+	\@afterindentfalse\secdef\@chapter\@schapter}
+% main.tex has already cleared to a right-hand page before the appendices; the
+% environment's own \clearpage would add a blank page after that.
+\AddToHook{env/thesisappendices/begin}{%
+	\let\thesis@clearpage\clearpage\def\clearpage{\let\clearpage\thesis@clearpage}}
+\newif\ifthesis@blankbacks
+\AddToHook{shipout/after}{\ifthesis@blankbacks\RawShipout\hbox{}\fi}
+% The compact-disc copy (\CDVersion in preferences.tex) stays one-sided
+% throughout, so it has no blank pages and its page numbers have no gaps.
+\newif\ifthesis@cd
+\ifthenelse{\equal{\CDVersion}{yes}}{\thesis@cdtrue}{}
+\AtBeginDocument{\@twosidefalse\ifthesis@cd\else\thesis@blankbackstrue\fi}
+\newcommand{\thesismaintext}{\newpage\thesis@blankbacksfalse
+	\ifthesis@cd\else\@twosidetrue\fi\pagenumbering{arabic}}
+% The contents entry of the contents points to its own first page.
+\let\thesis@starttoc\@starttoc
+\def\thesis@tocext{toc}
+\def\@starttoc#1{\def\thesis@ext{#1}\ifx\thesis@ext\thesis@tocext
+	\phantomsection\addcontentsline{toc}{chapter}{TABLE OF CONTENTS}\fi
+	\thesis@starttoc{#1}}
+\makeatother
+% Guide 2.7: no space between paragraphs, and page numbers centred between the
+% text margins; 3.2.2: the lines of a caption after the first align with its text.
+\raggedbottom
+\fancyhfoffset[L]{0pt}
+\captionsetup{format=hang}
+
+% Guide 3.2.1-3.2.3 and the format controller: "1.1." headings in the text and the
+% contents, "Figure 1.1", "Table 1.1" and "(1.1)", no period after a figure or table number.
+\titleformat{\section}[hang]{\normalfont\fontsize{14}{14}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}[hang]{\normalfont\fontsize{14}{14}\selectfont\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}[hang]{\normalfont\fontsize{14}{14}\selectfont\bfseries}{\thesubsubsection.}{0.5em}{}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\newlength{\thesisdotwidth}
+\settowidth{\thesisdotwidth}{.}
+\addtolength{\cftsecnumwidth}{\thesisdotwidth}
+\addtolength{\cftsubsecnumwidth}{\thesisdotwidth}
+\addtolength{\cftsubsubsecnumwidth}{\thesisdotwidth}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+% Guide 3.3.1: the reference list is left-aligned and gives the DOI as an
+% https://doi.org/ address in the text font, as in the guide's ACS examples.
+\renewcommand{\bibfont}{\setstretch{1}\raggedright}
+\urlstyle{same}
+\DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
+
+% Guide 3.1.9-3.1.10: the "Figure ... Page" and "Table ... Page" line heads every
+% page of its list, not only the first.
+\RequirePackage{afterpage}
+\makeatletter
+\newif\ifthesis@inlist
+\def\thesis@lofext{lof}
+\def\thesis@lotext{lot}
+\newcommand{\thesis@listheader}[2]{{\renewcommand{\cftdot}{}%
+	\contentsline{#1}{\hb@xt@\@tempdima{\textbf{\underline{#2}~}\hfil}}{\textbf{\underline{Page}}}{}{}}}
+\newcommand{\thesis@repeatheader}[2]{\ifthesis@inlist
+	\thesis@listheader{#1}{#2}\afterpage{\thesis@repeatheader{#1}{#2}}\fi}
+\let\thesis@starttoclist\@starttoc
+\def\@starttoc#1{\def\thesis@ext{#1}\global\thesis@inlistfalse
+	\ifx\thesis@ext\thesis@lofext\global\thesis@inlisttrue
+		\afterpage{\thesis@repeatheader{figure}{\figurename}}\fi
+	\ifx\thesis@ext\thesis@lotext\global\thesis@inlisttrue
+		\afterpage{\thesis@repeatheader{table}{\tablename}}\fi
+	\thesis@starttoclist{#1}%
+	% Keeps the list file's closing ~\pagebreak line on a full last page.
+	\ifthesis@inlist\enlargethispage{2\baselineskip}\fi\global\thesis@inlistfalse}
+\makeatother
+
+\ifthenelse{\equal{\BibliographyPreferences}{acs}}{%
+% Guide 3.3.1 and checklist: single-spaced entries with one single-spaced empty
+% line between them, numbers at the margin and the text indented 1 cm.
+\defbibenvironment{bibliography}
+	{\list{\printtext[labelnumberwidth]{\printfield{labelprefix}\printfield{labelnumber}}}
+		{\setlength{\leftmargin}{1cm}\setlength{\labelwidth}{\leftmargin}%
+		\setlength{\labelsep}{0pt}\setlength{\itemsep}{\baselineskip}%
+		\setlength{\parsep}{\bibparsep}\renewcommand*{\makelabel}[1]{##1\hss}}}
+	{\endlist}
+	{\item}
+% As in the guide's ACS example, a period precedes the DOI, arXiv number or URL.
+\renewbibmacro*{doi+eprint+url}{%
+	\setunit{\addperiod\space}\iftoggle{bbx:doi}{\printfield{doi}}{}%
+	\setunit{\addperiod\space}\iftoggle{bbx:eprint}{\usebibmacro{eprint}}{}%
+	\setunit{\addperiod\space}\iftoggle{bbx:url}{\usebibmacro{url+urldate}}{}}
+% Guide 3.3.1 and the institute's ACS examples: the issue, if any, follows the volume
+% in parentheses, "Year, Volume (Issue), pages".
+\renewbibmacro*{volume+number+eid}{%
+	\printfield{volume}%
+	\setunit*{\addspace}\printfield[parens]{number}%
+	\setunit*{\addspace}\printfield{eid}}
+}{%
+% Chicago: the same spacing, with each entry's later lines indented 1 cm.
+\setlength{\bibhang}{1cm}\setlength{\bibitemsep}{\baselineskip}}
+
+% Guide 2.8: no word is divided between two pages.
+\brokenpenalty=10000
+
+% Guide 3.2.4 and checklist: a quotation of more than three lines stands one
+% single-spaced line apart from the text, 1.27 cm (more than four spaces) from
+% the left margin, in 10 points and single-spaced, without quotation marks.
+\renewenvironment{quote}
+	{\list{}{\setlength{\leftmargin}{1.27cm}\setlength{\rightmargin}{0pt}%
+		\setlength{\topsep}{12pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}}%
+	\item\relax\fontsize{10}{12}\selectfont\setstretch{1}}
+	{\endlist}
+
+% Guide 3.2.5 and checklist: footnotes below a 5 cm rule, starting 1 cm from the
+% margin, in 10 points, single-spaced within a note and double-spaced between notes.
+\makeatletter
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 5cm\kern-8pt}
+\renewcommand{\@makefntext}[1]{\noindent\hspace*{1cm}\@makefnmark\,#1}
+\makeatother
+\setlength{\footnotesep}{20pt}
+
+% Guide 3.2.2-3.2.3: tables, figures and equations stand two 1.5-spaced lines
+% from the text, floats sharing a page three lines apart. The template's fixed
+% 1 cm around figures stayed behind in the text when a figure floated away.
+\RemoveFromHook{env/figure/before}[top-level]
+\RemoveFromHook{env/figure/after}[top-level]
+\AtBeginDocument{%
+	\setlength{\intextsep}{2\baselineskip minus 4pt}%
+	\setlength{\textfloatsep}{2\baselineskip minus 4pt}%
+	\setlength{\floatsep}{3\baselineskip}}
+% From the text on only: the lists of symbols and abbreviations are long tables
+% that must stay 2x1.5 (16 pt) below their headings.
+\appto\thesismaintext{%
+	\setlength{\LTpre}{2\baselineskip}%
+	\setlength{\LTpost}{2\baselineskip}}
+\everydisplay\expandafter{\the\everydisplay
+	\abovedisplayskip=1.5\baselineskip minus 4pt \belowdisplayskip=1.5\baselineskip minus 4pt
+	\abovedisplayshortskip=1.5\baselineskip minus 4pt \belowdisplayshortskip=1.5\baselineskip minus 4pt}
+
+% Checklist and the guide's sample pages: the chapter or appendix title stands
+% 2x1.5 lines below "CHAPTER 1", and APPENDICES starts at the top margin.
+\titleformat{\chapter}[display]{\centering\normalfont\fontsize{16}{16}\selectfont\bfseries}{CHAPTER \thechapter}{1.59cm}{\MakeUppercase}[\vspace{0.80cm}]
+\patchcmd{\thesisappendices}{{1.25cm}}{{1.59cm}}{}{\PackageError{thesis}{Appendix title spacing not patched}{}}
+\patchcmd{\thesisappendices}{\vspace*{-11pt}}{\vspace*{\dimexpr-11pt-\topsep-\partopsep\relax}}{}{\PackageError{thesis}{APPENDICES position not patched}{}}
