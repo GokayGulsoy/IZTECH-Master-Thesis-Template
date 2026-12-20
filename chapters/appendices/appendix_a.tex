@@ -1,59 +1,31 @@
-% =====================================================================
-%  APPENDICES
-% =====================================================================
-%  Included from main.tex *after* the REFERENCES section.
+% Appendices are lettered (APPENDIX A, APPENDIX B, ...) and listed in the table of
+% contents under APPENDICES; set their number in preferences.tex. Tables and
+% figures are numbered by the appendix letter: Table A.1, Figure B.2.
 %
-%  IZTECH thesis guide, Section 3.3.2:
-%    - Appendices are optional supplementary material that keeps the main
-%      text free of detail (raw data tables, computer programs, extended
-%      derivations, apparatus descriptions).
-%    - Each appendix is lettered: APPENDIX A, APPENDIX B, ...
-%      If there is only ONE appendix, it must still be titled "APPENDIX A".
-%    - Pages continue the Arabic numbering of the main body (handled by
-%      main.tex -- do not reset \pagenumbering here).
-%    - Appendix material MAY be single spaced. \appendix in iztechthesis.cls
-%      already switches to \singlespacing.
-%    - With more than one appendix, each title is listed separately in the
-%      Table of Contents under the heading APPENDICES. The class emits that
-%      heading automatically inside \appendix.
-%
-%  Guide Section 3.2.2 (illustrations) applies inside appendices too:
-%    - Numbering continues the decimal scheme with the appendix LETTER as the
-%      first component: Figure A.1, Table A.2, Table B.1, ...
-%      This is automatic -- \appendix redefines \thechapter to \Alph{chapter}
-%      and the report class resets figure/table counters per chapter.
-%    - TABLE captions go ABOVE the table; FIGURE captions go BELOW the figure.
-%    - Font inside tables/figures may be reduced, but never below 9 pt.
-%      iztechthesis.cls raises \scriptsize and \tiny to 9 pt, so no size
-%      command goes below that minimum.
-%    - A table that runs over several pages repeats its caption as
-%      "Table A.1 (cont.)" and ends every page but the last with
-%      "(cont. on next page)": use longtable with the head and foot of
-%      Table A.1 below.
-%    - A figure or table taken from another work names its source under the
-%      caption: \sourceline{\cite{key}} (defined in main.tex).
-% =====================================================================
+% A table that runs over several pages (guide 3.2.2.2): every page but the last
+% ends with a bold "(cont. on the next page)" at the lower right, and the next
+% page is headed by the centred "Table A.1 (cont.)".
 
 \chapter{FORMAT OF DISKETTES/CD CONTAINING COMPUTER SOFTWARE}
 \label{app:software}
 
-This is the text for Appendix A. Table~\ref{tab:app-long} shows how a table that runs over several pages is continued: its caption is repeated as ``Table~A.1 (cont.)'' on every following page, and every page but the last ends with ``(cont. on next page)''.
+This is the text for Appendix A. Table~\ref{tab:app-long} shows how a table that runs over several pages is continued: every page but the last ends with ``(cont. on the next page)'', and the table continues under ``Table~A.1 (cont.)'' on the next page.
 
 {\small
 \begin{longtable}{p{4.2cm}p{3.6cm}p{5.7cm}}
-\caption{An example of a table continued over several pages.}
+\caption[An Example of a Table Continued over Several Pages.]{An example of a table continued over several pages.}%
 \label{tab:app-long}\\
 \toprule
 \textbf{Item} & \textbf{Value} & \textbf{Description} \\
 \midrule
 \endfirsthead
-\caption*{\textbf{Table \thetable} (cont.)}\\
+\caption*{\centering Table~\thetable\hspace*{0.5em}(cont.)}\\
 \toprule
 \textbf{Item} & \textbf{Value} & \textbf{Description} \\
 \midrule
 \endhead
 \bottomrule
-\multicolumn{3}{r}{(cont. on next page)}\\
+\multicolumn{3}{r}{\textbf{(cont. on the next page)}}\\
 \endfoot
 \bottomrule
 \endlastfoot
@@ -106,8 +78,3 @@ Item 46 & Value 46 & Description of item 46 \\
 Item 47 & Value 47 & Description of item 47 \\
 Item 48 & Value 48 & Description of item 48 \\
 \end{longtable}}
-
-\chapter{THE MATERIALS WHICH WILL BE ADMITTED TO THE GRADUATE SCHOOL}
-\label{app:materials}
-
-This is the text for Appendix B.

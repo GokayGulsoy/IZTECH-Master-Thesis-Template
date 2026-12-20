@@ -1,98 +1,118 @@
-\documentclass{iztechthesis}
-
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{multirow}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{tabularx}
-\usepackage{xcolor}
-\usepackage{subcaption}
-
-% --- Clickable internal links (TOC, LOF, LOT, citations) ---
-\usepackage[hidelinks, bookmarks=true, bookmarksnumbered=true, pdfusetitle, linktoc=section]{hyperref}
-
-% Source line under the caption of a figure or table taken from another work (guide Section 3.2.2)
-\newcommand{\sourceline}[1]{\par{\centering(Source: #1)\par}}
-
-% --- Bibliography setup ---
-\usepackage{csquotes}
-\DeclareQuoteStyle{turkish}{\textquotedblleft}{\textquotedblright}{\textquoteleft}{\textquoteright}
-
-\usepackage[backend=biber, style=ieee]{biblatex}
-\addbibresource{references.bib}
-\setcounter{biburllcpenalty}{7000}
-\setcounter{biburlucpenalty}{8000}
-\setcounter{biburlnumpenalty}{9000}
-\appto{\bibsetup}{\sloppy}
-
-% IZTECH bibliography spacing rules: entries single spaced, one blank single-spaced line between them
-\AtBeginBibliography{\singlespacing\vspace{-\topsep}}
-\setlength{\bibitemsep}{14.5pt}
-
-% --- Thesis information ---
-\thesistitle{Secure Inference in Large Language Models Using Homomorphic Encryption}
-\thesistitleTR{Homomorfik Şifreleme Kullanarak Büyük Dil Modellerinde Güvenli Çıkarım}
-\authorname{Gökay}
-\authorsurname{Gülsoy}
-\department{Computer Engineering}
-\degree{Master of Science}
-\submissiondate{[Month] 2026}
-\examdate{[Day] [Month] 2026}
-
-% --- Committee information ---
-\setmemberone{TITLE Name LASTNAME}{Computer Engineering, IZTECH}
-\setmembertwo{TITLE Name LASTNAME}{Computer Engineering, IZTECH}
-\setmemberthree{TITLE Name LASTNAME}{Computer Engineering, Ege University}
-\setmemberfour{TITLE Name LASTNAME}{Computer Engineering, IZTECH}
-\setmemberfive{TITLE Name LASTNAME}{Computer Engineering, IZTECH}
-
-\supervisor{Prof. Dr. Supervisor Name}{Computer Engineering, IZTECH}
-\cosupervisor{Co-Supervisor, Name of the Department}{Institution/University}
-\headofdept{Prof. Dr. Head Name}
-\dean{Prof. Dr. Dean Name}
+\documentclass[12pt,a4paper,twoside,openany]{report}
+% The blank backs of the preliminary pages make PDF page labels wrong, so the
+% viewer shows physical page numbers instead.
+\PassOptionsToPackage{pdfpagelabels=false}{hyperref}
+\input{preferences}
+\input{preambles}
+\input{thesis_packages}
 
 \begin{document}
-\selectlanguage{english}
+	% Preliminary pages
+	\input{preliminary_pages/00_title_page.tex}
+	\input{preliminary_pages/01_approval_page.tex}
+	\input{preliminary_pages/02_abstract.tex}
+	\input{preliminary_pages/03_ozet.tex}
+	\ifthenelse{\equal{\Acknowledgments}{yes}}{
+		\input{preliminary_pages/04_acknowledgments.tex}
+	}{}
+	\ifthenelse{\equal{\Dedication}{yes}}{
+		\input{preliminary_pages/05_dedication.tex}
+	}{}
+	% The template's dedication page sets \topskip to 0pt for the rest of the
+	% thesis, which puts headings at the top margin; without a dedication it is set here.
+	\setlength{\topskip}{0pt}
+	\ifthenelse{\equal{\Preface}{yes}}{
+		\input{preliminary_pages/06_preface.tex}
+	}{}
+	\input{preliminary_pages/07_table_of_contents.tex}
+	\input{preliminary_pages/08_list_of_figures.tex}
+	\input{preliminary_pages/09_list_of_tables.tex}
+	\input{preliminary_pages/10_list_of_symbols.tex}
+	\input{preliminary_pages/11_list_of_abbreviations.tex}
+	%\input{preliminary_pages/12_english_turkish_dictionary.tex}
+	
 
-% --- Preliminary pages (Roman numerals) ---
-\pagenumbering{roman}
+	%%%%%%%%%%%%%%%%%%%%%%%%%
+	%%% START OF THE TEXT %%%
+	%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\maketitle
-\setcounter{page}{2}
-\makeapprovalpage
+	\thesismaintext
+	\input{chapters/1_introduction.tex}
+	\input{chapters/2_background.tex}
+	\input{chapters/3_methodology.tex}
+	\input{chapters/4_results.tex}
+	\input{chapters/5_conclusion.tex}
 
-% --- Frontmatter (order per the IZTECH guide, Section 3) ---
-\input{frontmatter/acknowledgments}
-\input{frontmatter/abstract}
-\input{frontmatter/ozet}
-
-% --- Tables of contents and lists ---
-\tableofcontents
-\listoffigures
-\listoftables
-\input{frontmatter/abbreviations}
-\input{frontmatter/symbols}
-\clearpage
-
-% --- Main body (Arabic numerals) ---
-\pagenumbering{arabic}
-
-\input{chapters/1_introduction}
-\input{chapters/2_background}
-\input{chapters/3_methodology}
-\input{chapters/4_results}
-\input{chapters/5_conclusion}
-
-% --- References ---
-\clearpage
-\addcontentsline{toc}{chapter}{REFERENCES}
-\chapter*{REFERENCES}
-\nocite{*}
-\printbibliography[heading=none]
-
-% --- Appendices (guide Section 3.3.2) ---
-\appendix
-\input{appendix}
-
+	%%%%%%%%%%%%%%%%%%%%%%%
+	%%% END OF THE TEXT %%%
+	%%%%%%%%%%%%%%%%%%%%%%%
+	
+	\chapter*{REFERENCES}
+	\addcontentsline{toc}{chapter}{REFERENCES}
+	% Also lists the works in references.bib that the text does not cite; the guide
+	% allows sources consulted in preparing the thesis. Remove it to list cited works only.
+	\nocite{*}
+	\printbibliography[heading=none]
+	
+	\ifthenelse{\equal{\NumberOfAppendices}{0}}{}{
+		% Starts the right-hand page first, so the contents entry points to the APPENDICES page.
+		\cleardoublepage
+		\addtocontents{toc}{\protect\vspace{\cftbeforechapskip}}
+		\phantomsection\addcontentsline{toc}{chapter}{APPENDICES}
+	}
+	
+	\ifthenelse{\equal{\NumberOfAppendices}{1}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{2}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{3}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{4}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+			\input{chapters/appendices/appendix_d.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{5}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+			\input{chapters/appendices/appendix_d.tex}%
+			\input{chapters/appendices/appendix_e.tex}%
+		\end{thesisappendices}%
+	}{}%
+	\ifthenelse{\equal{\NumberOfAppendices}{6}}{%
+		\begin{thesisappendices}%
+			\input{chapters/appendices/appendix_a.tex}%
+			\input{chapters/appendices/appendix_b.tex}%
+			\input{chapters/appendices/appendix_c.tex}%
+			\input{chapters/appendices/appendix_d.tex}%
+			\input{chapters/appendices/appendix_e.tex}%
+			\input{chapters/appendices/appendix_f.tex}%
+		\end{thesisappendices}%
+	}{}%
+	
+	\chapter*{Curriculum Vitae}
+	\thispagestyle{empty}
+	{\setstretch{1}\input{chapters/curriculum_vitae.tex}\par}
+	
+	\clearpage
+	\makeatletter
+	\def\clearpage{\def\clearpage{}}
+	\makeatother
 \end{document}

@@ -1,0 +1,266 @@
+% This package allows the use of conditions, making the template more dynamic.
+\usepackage{ifthen}
+
+% This is for overwriting the commands.
+\newcommand{\declarecommand}[1]{\providecommand{#1}{}\renewcommand{#1}}
+
+% This package is to create dummy texts. You may delete it after there is no 
+% dummy text anymore.
+\usepackage{blindtext}
+
+% This part is for positioning the page numberings.
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhfoffset[L]{1cm}
+\cfoot{\thepage}
+\makeatletter
+\@openrightfalse
+\renewcommand\chapter{\clearpage
+	\thispagestyle{fancy}
+	\global\@topnum\z@
+	\@afterindentfalse
+	\secdef\@chapter\@schapter}
+\makeatother
+
+% Global chapter wrapper to automatically uppercase chapter names in the TOC.
+\makeatletter
+\let\origchapter\chapter
+\def\chapter{%
+	\@ifstar{\@mycstarred}{\@mycunstarred}%
+}
+\def\@mycstarred#1{\origchapter*{#1}}
+\def\@mycunstarred{\@ifnextchar[{\@mycopt}{\@mycnoopt}}
+\def\@mycopt[#1]#2{\origchapter[\MakeUppercase{#1}]{#2}}
+\def\@mycnoopt#1{\origchapter[\MakeUppercase{#1}]{#1}}
+\makeatother
+
+% This package is to set the paper type and margins.
+\usepackage{geometry}
+\geometry{
+	a4paper,
+	left   = 3.5cm,
+	top    = 2.5cm,
+	right  = 2.5cm,
+	bottom = 2.5cm,
+	footskip = 0.75cm
+}
+
+% This package is for placing textboxes at the desired positions.
+\usepackage[absolute,overlay]{textpos}
+
+% These packages are to set the font as Times New Roman.
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{titlesec}
+
+% To set the chapter headings
+\titleformat{\chapter}
+	[display]
+	{\centering\normalfont\fontsize{16}{16}\selectfont\bfseries}
+	{CHAPTER \thechapter}
+	{1.25cm}{\MakeUppercase}
+	[\vspace{0.80cm}]
+
+% To set the section headings
+\titleformat{\section}
+	[hang]
+	{\normalfont\fontsize{14}{14}\selectfont\bfseries}
+	{\thesection}
+	{0.5em}{}
+
+% To set the subsection headings
+\titleformat{\subsection}
+	[hang]
+	{\normalfont\fontsize{14}{14}\selectfont\bfseries}
+	{\thesubsection}
+	{0.5em}{}
+
+% To set the subsubsection headings
+\titleformat{\subsubsection}
+	[hang]
+	{\normalfont\fontsize{14}{14}\selectfont\bfseries}
+	{\thesubsubsection}
+	{0.5em}{}
+
+% Set the default font size as 12
+\fontsize{12}{12}
+
+% Left one space before and after the headings
+\titlespacing*{\chapter}{0pt}{-11pt}{20pt}
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+
+% It is for the spacing.
+\usepackage{setspace}
+\setstretch{1.5}
+
+% Set spacings
+\newcommand{\OneAndHalfSpacing}{\vspace{0.15cm}}
+\newcommand{\DoubleOneAndHalfSpacing}{\vspace{1.30cm}}
+
+% Set indentations
+\setlength{\parindent}{1.27cm}
+\usepackage{indentfirst}
+
+% Set bibliography
+\ifthenelse{\equal{\BibliographyPreferences}{chicago}}{
+	\usepackage[authordate,backend=biber]{biblatex-chicago}
+}{}
+\ifthenelse{\equal{\BibliographyPreferences}{acs}}{
+	\usepackage[style=chem-acs,backend=biber]{biblatex}
+	\DeclareFieldFormat{labelnumberwidth}{#1.}
+}{}
+\setlength{\bibhang}{1cm}
+\renewcommand{\bibfont}{\setstretch{1}}
+\setlength{\bibitemsep}{.8\baselineskip}
+\addbibresource{references.bib}
+\declarecommand{\cite}[1]{\autocite{#1}}
+
+% Set appendices
+\RequirePackage[toc,title]{appendix}
+\AtBeginDocument{\renewcommand\appendixname{APPENDIX}}
+\AtBeginDocument{\renewcommand{\appendixtocname}{APPENDICES}}
+\makeatletter
+\newenvironment{thesisappendices}{%
+	\appendix%
+	\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapindent}{1.5em}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{6em}}%
+	\titleformat{\chapter}[display]%
+	{\centering\normalfont\fontsize{16}{16}\selectfont\bfseries}%
+	{APPENDIX \thechapter}%
+	{1.25cm}{\MakeUppercase}%
+	[\vspace{0.80cm}]%
+	\clearpage
+	\vspace*{-11pt}
+	\begin{center}
+		\normalfont\fontsize{16}{16}\selectfont\bfseries APPENDICES
+	\end{center}
+	\vspace{1cm}
+	\let\origclearpage\clearpage
+	\def\clearpage{\let\clearpage\origclearpage}%
+	% -----------------------------------------------------------
+}{%
+	\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapindent}{0pt}}%
+	\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{1.55em}}%
+}%
+\makeatother
+
+% Set text block center
+\newcommand{\TextBlockCenter}{\dimexpr\paperwidth/2-\textwidth/2}
+
+% Set the table of contents
+\AtBeginDocument{\renewcommand\chaptername{CHAPTER}}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+\usepackage[nottoc,notbib]{tocbibind}
+\RequirePackage[titles]{tocloft}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{1}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{} 
+\renewcommand{\cftpartpagefont}{}
+\setlength{\cftbeforechapskip}{0pt}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\makeatletter
+\renewcommand{\cftchappresnum}{\chaptername\space\space}
+\let\origcontentsline\contentsline
+\renewcommand{\contentsline}[3]{%
+	\ifthenelse{\equal{#1}{chapter}}{%
+		\def\@tempA{#2}%
+		\def\@tempB{\numberline}%
+		\ifx\@tempA\@tempB
+		\else
+		\renewcommand{\cftchappresnum}{}%
+		\fi
+	}{}%
+	\origcontentsline{#1}{#2}{#3}%
+}
+\makeatother
+\renewcommand\cftchapaftersnum{\quad}
+\newlength{\mytoclength}
+\settowidth{\mytoclength}{\chaptername\space\space}
+\addtolength\cftchapnumwidth{\mytoclength}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsubsecindent}{2.5em}
+\setlength{\cftsubsubsecindent}{3em}
+\setlength{\cftparaindent}{3.5em}
+\setlength{\cftsubparaindent}{4em}
+\setlength{\cftchapindent}{0pt}
+
+% Set lists
+\makeatletter
+\newlength{\latexpnumwidth}
+\setlength{\latexpnumwidth}{\@pnumwidth}
+\renewcommand{\cfttabpresnum}{\tablename~}
+\newlength{\mylotlength}
+\settowidth{\mylotlength}{\cfttabpresnum\cfttabaftersnum}
+\addtolength\cfttabnumwidth{\mylotlength}
+\let\origcftdot\cftdot
+\addtocontents{lot}{\protect\cftsetpnumwidth{25pt}}
+\addtocontents{lot}{\protect\renewcommand{\protect\cftdot}{}}
+\addtocontents{lot}{\protect\contentsline{table}{\numberline{\textbf{\underline{\tablename}~}}}{\textbf{\underline{Page}}}{}{}}
+\addtocontents{lot}{\protect\renewcommand{\protect\cftdot}{\origcftdot}}
+\renewcommand{\cftfigpresnum}{\figurename~}
+\newlength{\myloflength}
+\settowidth{\myloflength}{\cftfigpresnum\cftfigaftersnum}
+\addtolength\cftfignumwidth{\myloflength}
+\let\origcftdot\cftdot
+\addtocontents{lof}{\protect\cftsetpnumwidth{25pt}}
+\addtocontents{lof}{\protect\renewcommand{\protect\cftdot}{}}
+\phantomsection\addtocontents{lof}{
+\protect\contentsline{figure}{\numberline{\textbf{\underline{\figurename}~}}}{\textbf{\underline{Page}}}{}{}}
+\addtocontents{lof}{\protect\renewcommand{\protect\cftdot}{\origcftdot}}
+\makeatother
+
+% Remove the colon in the captions of the figures and tables
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{dotspace}{\hspace*{0.5em}}
+\captionsetup[table]{labelsep=dotspace, justification=justified, singlelinecheck=false}
+\captionsetup[figure]{labelsep=dotspace, justification=justified, singlelinecheck=false}
+
+% Figure spacings
+\BeforeBeginEnvironment{figure}{\vspace{1cm}}
+\AfterEndEnvironment{figure}{\vspace{1cm}}
+
+% Set up chapter-based numbering for figures and tables
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\counterwithin{equation}{chapter}
+%\counterwithin{algorithm}{chapter}
+
+% Customizing the labels in captions
+\renewcommand{\thefigure}{\thechapter.~\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.~\arabic{table}}
+\renewcommand{\theequation}{\thechapter.~\arabic{equation}}
+
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt}
+
+% Other useful packages
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usepackage{mathtools}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.7}
+
+% This package for the hyperlinks.
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Clear the double pages
+\makeatletter
+\let\cleardoublepage\clearpage
+\makeatother
